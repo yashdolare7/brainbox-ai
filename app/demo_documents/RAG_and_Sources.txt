@@ -1,0 +1,9 @@
+Retrieval-Augmented Generation and Sources
+
+Retrieval-Augmented Generation, often shortened to RAG, combines document search with language-model answer generation. It does not require the model to memorize each uploaded file. Instead, the application searches for relevant passages at question time and includes those passages as context for the answer.
+
+BrainBox processes a document by extracting its text and dividing the text into overlapping chunks. Sentence Transformers converts chunks into numerical embeddings. ChromaDB stores those embeddings and can find chunks whose meaning is similar to a new question.
+
+BrainBox applies a relevance threshold to retrieved chunks. If relevant evidence is found, the selected excerpts are sent to Groq with the question. Source references include the sample document name and page information where available. If no relevant excerpt passes the threshold, the answer is clearly labeled as general rather than document-supported.
+
+RAG improves traceability, but it does not guarantee that every generated answer is correct. Readers should review the cited source passages for important decisions.

@@ -1,0 +1,9 @@
+BrainBox AI: Product Overview
+
+BrainBox AI is a document-grounded question-answering assistant. A user can upload PDF or TXT documents, ask a question in ordinary language, and receive an answer with document and page references when relevant text was found.
+
+The application has a Streamlit user interface and a FastAPI backend. The backend extracts text from supported files, divides the text into smaller chunks, creates sentence embeddings, and stores the chunks in ChromaDB. A question is embedded and compared with the stored chunks. Relevant excerpts are sent to the configured Groq language model to prepare an answer.
+
+BrainBox returns source details with answers so readers can check where supporting information came from. When retrieval finds no sufficiently relevant excerpts, BrainBox can still provide a general answer and labels it as not found in the user's documents.
+
+This demonstration uses only the sample documents provided for demo mode. It is separate from registered users' private workspaces.

@@ -1,0 +1,447 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+.brainbox-landing {
+  --blue: #2563eb;
+  --blue-dark: #1d4ed8;
+  --navy: #0f172a;
+  --ink: #111827;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --pale: #eff6ff;
+  --white: #fff;
+  color: var(--ink);
+  background: var(--white);
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  overflow: hidden;
+  scroll-behavior: smooth;
+}
+.brainbox-landing *, .brainbox-landing *::before, .brainbox-landing *::after {
+  box-sizing: border-box;
+}
+.brainbox-landing h1, .brainbox-landing h2, .brainbox-landing h3,
+.brainbox-landing p { margin-top: 0; }
+.brainbox-landing h1, .brainbox-landing h2, .brainbox-landing h3,
+.brainbox-landing .brand-name { font-family: Manrope, "Segoe UI", sans-serif; }
+.brainbox-landing a { color: inherit; text-decoration: none; }
+.brainbox-landing a:focus-visible, .brainbox-landing summary:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+.bb-container { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+.bb-section { padding: 96px 0; scroll-margin-top: 86px; }
+.bb-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px; color: var(--blue);
+  font-size: 13px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+}
+.bb-eyebrow::before { width: 7px; height: 7px; border-radius: 50%; background: currentColor; content: ""; }
+.bb-section-heading { max-width: 700px; margin: 0 auto 48px; text-align: center; }
+.bb-section-heading h2 {
+  margin: 12px 0 14px; color: var(--navy); font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.2; letter-spacing: -.04em;
+}
+.bb-section-heading p { max-width: 610px; margin: 0 auto; color: var(--muted); font-size: 17px; }
+.bb-button {
+  display: inline-flex; min-height: 48px; align-items: center; justify-content: center;
+  gap: 10px; padding: 0 20px; border: 1px solid transparent; border-radius: 10px;
+  background: var(--blue); color: var(--white) !important; font-weight: 700;
+  transition: background .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.bb-button:hover { transform: translateY(-2px); background: var(--blue-dark); box-shadow: 0 8px 20px #2563eb2b; }
+.bb-button-secondary { border-color: #bfdbfe; background: var(--white); color: var(--blue) !important; }
+.bb-button-secondary:hover { background: var(--pale); box-shadow: none; }
+.bb-arrow { font-size: 18px; line-height: 1; }
+.bb-icon {
+  display: inline-grid; width: 44px; height: 44px; flex: 0 0 auto; place-items: center;
+  border: 1px solid #dbeafe; border-radius: 12px; background: var(--pale); color: var(--blue);
+}
+.bb-icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Header */
+.bb-header {
+  position: sticky; z-index: 20; top: 0; border-bottom: 1px solid #e8edf5;
+  background: #ffffffed; backdrop-filter: blur(12px);
+}
+.bb-header-inner { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 24px; }
+.bb-brand { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+.bb-logo {
+  display: grid; width: 38px; height: 38px; place-items: center; border-radius: 11px;
+  background: var(--blue); color: white;
+}
+.bb-logo svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.brand-name { color: var(--navy); font-size: 17px; font-weight: 800; letter-spacing: -.04em; }
+.bb-nav { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 32px); }
+.bb-nav a, .bb-footer-links a { color: #475569; font-size: 14px; font-weight: 600; transition: color .18s ease; }
+.bb-nav a:hover, .bb-footer-links a:hover { color: var(--blue); }
+.bb-header-cta { min-height: 42px; padding: 0 15px; font-size: 14px; }
+.bb-header-actions { display: flex; align-items: center; gap: 8px; }
+.bb-header-actions .bb-button { min-height: 40px; padding: 0 12px; font-size: 13px; }
+.bb-mobile-menu { display: none; }
+
+/* Hero */
+.bb-hero {
+  position: relative; padding: 78px 0 80px;
+  background: radial-gradient(ellipse at 82% 30%, #eff6ff 0, #fff 42%);
+}
+.bb-hero-grid { display: grid; grid-template-columns: 1fr 1.02fr; align-items: center; gap: 64px; }
+.bb-announcement {
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 22px;
+  padding: 7px 12px; border: 1px solid #dbeafe; border-radius: 999px;
+  background: #f8fbff; color: #1d4ed8; font-size: 13px; font-weight: 700;
+}
+.bb-announcement-mark { font-size: 15px; }
+.bb-hero h1 {
+  max-width: 620px; margin: 0 0 22px; color: var(--navy);
+  font-size: clamp(44px, 5.2vw, 66px); font-weight: 800; line-height: 1.08; letter-spacing: -.065em;
+}
+.bb-hero h1 span { color: var(--blue); }
+.bb-hero-copy { max-width: 555px; margin-bottom: 28px; color: #526176; font-size: 18px; line-height: 1.75; }
+.bb-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+.bb-trust-note { margin: 0; color: #718096; font-size: 13px; font-weight: 600; }
+.bb-preview-wrap { position: relative; }
+.bb-preview-wrap::before {
+  position: absolute; z-index: 0; inset: 20px -20px -20px 20px; border: 1px solid #dbeafe;
+  border-radius: 20px; content: "";
+}
+.bb-preview {
+  position: relative; z-index: 1; overflow: hidden; border: 1px solid #e2e8f0;
+  border-radius: 16px; background: white; box-shadow: 0 24px 70px #0f172a14;
+}
+.bb-preview-top { display: flex; height: 54px; align-items: center; justify-content: space-between; padding: 0 18px; border-bottom: 1px solid #edf1f6; }
+.bb-preview-brand { display: flex; align-items: center; gap: 8px; color: #243248; font-size: 13px; font-weight: 800; }
+.bb-preview-brand .bb-logo { width: 27px; height: 27px; border-radius: 8px; }
+.bb-preview-brand .bb-logo svg { width: 18px; height: 18px; }
+.bb-window-dots { display: flex; gap: 5px; }
+.bb-window-dots i { width: 7px; height: 7px; border-radius: 50%; background: #cbd5e1; }
+.bb-preview-body { display: grid; grid-template-columns: 142px 1fr; min-height: 315px; }
+.bb-preview-files { padding: 16px 10px; border-right: 1px solid #edf1f6; background: #fbfcfe; }
+.bb-preview-small-label { margin: 0 0 12px; color: #8491a4; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.bb-file-row { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; padding: 8px 6px; border: 1px solid #edf1f6; border-radius: 8px; background: white; }
+.bb-file-icon { display: grid; width: 25px; height: 29px; place-items: center; border-radius: 5px; background: #fff1f2; color: #e11d48; font-size: 9px; font-weight: 800; }
+.bb-file-name { overflow: hidden; color: #475569; font-size: 9px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.bb-chat-preview { padding: 20px 20px 16px; }
+.bb-chat-caption { margin: 0 0 18px; color: #94a3b8; font-size: 11px; }
+.bb-question-card { margin-bottom: 15px; padding: 11px 13px; border: 1px solid #e8edf5; border-radius: 10px; background: #f8fafc; color: #29364a; font-size: 12px; font-weight: 600; }
+.bb-answer-head { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; color: #1e3a8a; font-size: 11px; font-weight: 800; }
+.bb-answer-head .bb-logo { width: 23px; height: 23px; border-radius: 7px; }
+.bb-answer-head .bb-logo svg { width: 15px; height: 15px; }
+.bb-answer-copy { margin: 0 0 14px; color: #536176; font-size: 11px; line-height: 1.7; }
+.bb-source {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 10px;
+  border: 1px solid #dbeafe; border-radius: 9px; background: #f5f9ff;
+}
+.bb-source-title { color: #334155; font-size: 10px; font-weight: 700; }
+.bb-verified { display: inline-flex; align-items: center; gap: 4px; color: #15803d; font-size: 9px; font-weight: 800; white-space: nowrap; }
+.bb-verified svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; }
+.bb-preview-foot { padding: 9px 18px; border-top: 1px solid #edf1f6; color: #94a3b8; font-size: 10px; text-align: center; }
+
+/* Value strip */
+.bb-value-strip { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: #fbfdff; }
+.bb-value-grid { display: grid; grid-template-columns: repeat(4, 1fr); padding: 23px 0; }
+.bb-value-item { display: flex; align-items: center; justify-content: center; gap: 11px; padding: 6px 12px; color: #344256; font-size: 14px; font-weight: 700; }
+.bb-value-item + .bb-value-item { border-left: 1px solid var(--border); }
+.bb-value-item .bb-icon { width: 34px; height: 34px; border-radius: 10px; }
+.bb-value-item .bb-icon svg { width: 17px; height: 17px; }
+
+/* Problem and solution */
+.bb-problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.bb-compare { padding: 28px; border: 1px solid var(--border); border-radius: 15px; background: #fff; }
+.bb-compare-good { border-color: #cfe0ff; background: #f5f9ff; }
+.bb-compare h3 { margin: 0 0 19px; color: var(--navy); font-size: 19px; letter-spacing: -.02em; }
+.bb-check-list { display: grid; gap: 15px; margin: 0; padding: 0; list-style: none; }
+.bb-check-list li { display: flex; align-items: flex-start; gap: 11px; color: #536176; }
+.bb-check-list svg { width: 19px; height: 19px; flex: 0 0 auto; margin-top: 3px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bb-compare-bad .bb-check-list svg { color: #94a3b8; }
+.bb-compare-good .bb-check-list svg { color: var(--blue); }
+
+/* Features */
+.bb-feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.bb-feature-card { min-height: 205px; padding: 24px; border: 1px solid var(--border); border-radius: 14px; background: white; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.bb-feature-card:hover { transform: translateY(-3px); border-color: #bfdbfe; box-shadow: 0 12px 30px #0f172a0b; }
+.bb-feature-card h3 { margin: 17px 0 8px; color: var(--navy); font-size: 17px; letter-spacing: -.02em; }
+.bb-feature-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+/* Workflow */
+.bb-workflow-section { background: #f8fbff; }
+.bb-workflow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.bb-step { position: relative; padding: 24px 20px; border: 1px solid #e3ebf7; border-radius: 14px; background: white; }
+.bb-step-number { display: inline-flex; margin-bottom: 17px; color: var(--blue); font-family: Manrope, sans-serif; font-size: 13px; font-weight: 800; letter-spacing: .08em; }
+.bb-step .bb-icon { display: flex; width: 50px; height: 50px; margin-bottom: 17px; }
+.bb-step h3 { margin: 0 0 8px; color: var(--navy); font-size: 17px; }
+.bb-step p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.bb-step:not(:last-child)::after { position: absolute; top: 48px; right: -17px; z-index: 2; color: #93b4ef; content: "→"; font-size: 20px; font-weight: 700; }
+
+/* Technology */
+.bb-tech-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
+.bb-tech-card { display: flex; min-height: 112px; align-items: center; gap: 13px; padding: 18px; border: 1px solid var(--border); border-radius: 12px; background: white; }
+.bb-tech-mark { display: grid; width: 40px; height: 40px; flex: 0 0 auto; place-items: center; border-radius: 11px; background: #eff6ff; color: #1d4ed8; font-family: Manrope, sans-serif; font-size: 13px; font-weight: 800; }
+.bb-tech-card h3 { margin: 0 0 3px; color: var(--navy); font-size: 14px; }
+.bb-tech-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+
+/* Why BrainBox */
+.bb-why-section { background: #eff6ff; }
+.bb-why-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 60px; }
+.bb-why-copy h2 { margin: 12px 0 30px; color: var(--navy); font-size: clamp(30px, 4vw, 42px); line-height: 1.2; letter-spacing: -.04em; }
+.bb-differentiator { display: flex; gap: 14px; margin-bottom: 22px; }
+.bb-differentiator .bb-icon { width: 40px; height: 40px; border-radius: 11px; background: white; }
+.bb-differentiator h3 { margin: 1px 0 4px; color: #172554; font-size: 16px; }
+.bb-differentiator p { margin: 0; color: #526176; font-size: 14px; }
+.bb-conversation { overflow: hidden; border: 1px solid #dbe7f8; border-radius: 16px; background: white; box-shadow: 0 20px 55px #1e3a8a12; }
+.bb-conversation-top { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid #edf1f6; color: #334155; font-size: 13px; font-weight: 800; }
+.bb-conversation-top .bb-logo { width: 28px; height: 28px; border-radius: 8px; }
+.bb-conversation-content { padding: 21px; }
+.bb-user-bubble { width: fit-content; max-width: 95%; margin: 0 0 18px auto; padding: 11px 14px; border-radius: 12px 12px 3px 12px; background: #eff6ff; color: #334155; font-size: 12px; }
+.bb-ai-label { margin-bottom: 7px; color: var(--blue); font-size: 11px; font-weight: 800; }
+.bb-ai-text { margin: 0 0 15px; color: #475569; font-size: 13px; line-height: 1.75; }
+.bb-conversation-source { display: flex; align-items: center; justify-content: space-between; padding: 11px 12px; border: 1px solid #dbeafe; border-radius: 10px; background: #f8fbff; }
+
+/* CTA and footer */
+.bb-final-cta { padding: 74px 0; background: var(--navy); color: white; text-align: center; }
+.bb-final-cta h2 { margin: 0 0 12px; font-size: clamp(31px, 4.2vw, 46px); line-height: 1.2; letter-spacing: -.045em; }
+.bb-final-cta p { max-width: 600px; margin: 0 auto 24px; color: #cbd5e1; font-size: 16px; }
+.bb-final-cta .bb-button-secondary { border-color: #ffffff55; background: transparent; color: white !important; }
+.bb-final-cta .bb-button-secondary:hover { background: #ffffff12; }
+.bb-final-note { margin: 16px 0 0 !important; color: #94a3b8 !important; font-size: 12px !important; letter-spacing: .04em; }
+.bb-footer { padding: 36px 0 20px; border-top: 1px solid #e9eef5; background: white; }
+.bb-footer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 30px; padding-bottom: 28px; }
+.bb-footer-about { max-width: 390px; }
+.bb-footer-about p { margin: 12px 0 0; color: var(--muted); font-size: 13px; }
+.bb-footer-links { display: flex; flex-wrap: wrap; gap: 20px; padding-top: 8px; }
+.bb-footer-links a { font-size: 13px; }
+.bb-footer-bottom { display: flex; justify-content: space-between; gap: 16px; padding-top: 17px; border-top: 1px solid #edf1f6; color: #94a3b8; font-size: 11px; }
+.bb-reveal { animation: bb-enter .55s ease both; }
+@keyframes bb-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .brainbox-landing *, .brainbox-landing *::before, .brainbox-landing *::after {
+    scroll-behavior: auto !important; animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important; transition-duration: .01ms !important;
+  }
+}
+@media (max-width: 920px) {
+  .bb-nav { gap: 14px; }
+  .bb-nav a { font-size: 12px; }
+  .bb-hero-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .bb-preview-body { grid-template-columns: 115px 1fr; }
+  .bb-feature-grid { grid-template-columns: repeat(2, 1fr); }
+  .bb-tech-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 680px) {
+  .bb-container { width: min(520px, calc(100% - 36px)); }
+  .bb-section { padding: 68px 0; }
+  .bb-header-inner { min-height: 66px; gap: 10px; }
+  .bb-nav, .bb-header-cta, .bb-header-actions { display: none; }
+  .bb-mobile-menu { position: relative; display: block; margin-left: auto; }
+  .bb-mobile-menu summary { padding: 8px 12px; border: 1px solid var(--border); border-radius: 9px; color: #334155; font-size: 13px; font-weight: 700; cursor: pointer; list-style: none; }
+  .bb-mobile-menu summary::-webkit-details-marker { display: none; }
+  .bb-mobile-links { position: absolute; top: 45px; right: 0; display: grid; min-width: 190px; gap: 2px; padding: 8px; border: 1px solid var(--border); border-radius: 12px; background: white; box-shadow: 0 14px 35px #0f172a18; }
+  .bb-mobile-links a { padding: 9px 10px; border-radius: 7px; color: #334155; font-size: 13px; font-weight: 600; }
+  .bb-mobile-links a:hover { background: var(--pale); color: var(--blue); }
+  .bb-hero { padding: 56px 0 55px; }
+  .bb-hero-grid, .bb-why-grid { grid-template-columns: minmax(0, 1fr); gap: 38px; }
+  .bb-hero-grid > *, .bb-why-grid > * { min-width: 0; }
+  .bb-hero h1 { font-size: clamp(42px, 12vw, 56px); }
+  .bb-hero-copy { font-size: 16px; }
+  .bb-hero-actions { display: grid; grid-template-columns: 1fr; }
+  .bb-hero-actions .bb-button { width: 100%; }
+  .bb-preview-wrap::before { inset: 12px -8px -12px 8px; }
+  .bb-preview-body { grid-template-columns: 105px minmax(0, 1fr); min-height: 300px; }
+  .bb-preview-files { padding: 13px 7px; }
+  .bb-chat-preview { padding: 16px 12px 13px; }
+  .bb-value-grid { grid-template-columns: 1fr 1fr; padding: 12px 0; }
+  .bb-value-item { justify-content: flex-start; padding: 11px 7px; font-size: 12px; }
+  .bb-value-item + .bb-value-item { border-left: 0; }
+  .bb-value-item:nth-child(even) { border-left: 1px solid var(--border); }
+  .bb-value-item:nth-child(n+3) { border-top: 1px solid var(--border); }
+  .bb-problem-grid, .bb-feature-grid, .bb-workflow, .bb-tech-grid { grid-template-columns: 1fr; }
+  .bb-compare { padding: 22px; }
+  .bb-feature-card { min-height: 0; }
+  .bb-step:not(:last-child)::after { top: auto; right: 21px; bottom: -18px; transform: rotate(90deg); }
+  .bb-why-copy h2 { font-size: 33px; }
+  .bb-footer-top, .bb-footer-bottom { flex-direction: column; }
+  .bb-footer-links { gap: 13px 18px; }
+}
+</style>
+
+<div class="brainbox-landing">
+  <header class="bb-header">
+    <div class="bb-container bb-header-inner">
+      <a class="bb-brand" href="#home" aria-label="BrainBox AI home">
+        <span class="bb-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5a3 3 0 0 0-5.7 1.2A3.5 3.5 0 0 0 5 12a3.5 3.5 0 0 0 2.4 5.9A3 3 0 0 0 12 19.5"/><path d="M12 4.5a3 3 0 0 1 5.7 1.2A3.5 3.5 0 0 1 19 12a3.5 3.5 0 0 1-2.4 5.9 3 3 0 0 1-4.6 1.6"/><path d="M12 4.5v15M8.2 9.2c1.7 0 2.7 1 3.8 2.2m3.8-2.2c-1.7 0-2.7 1-3.8 2.2M8.6 15c1.5 0 2.4-.7 3.4-1.8m3.4 1.8c-1.5 0-2.4-.7-3.4-1.8"/></svg></span>
+        <span class="brand-name">BrainBox AI</span>
+      </a>
+      <nav class="bb-nav" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#features">Features</a><a href="#how-it-works">How It Works</a><a href="#technology">Technology</a><a href="#about">About</a>
+      </nav>
+      <details class="bb-mobile-menu">
+        <summary>Menu</summary>
+        <nav class="bb-mobile-links" aria-label="Mobile navigation">
+          <a href="#home">Home</a><a href="#features">Features</a><a href="#how-it-works">How It Works</a><a href="#technology">Technology</a><a href="#about">About</a><a href="?view=login">Log In</a><a href="?view=signup">Sign Up</a><a href="?view=demo">Try Demo →</a>
+        </nav>
+      </details>
+      <div class="bb-header-actions">
+        <a class="bb-button bb-button-secondary bb-header-cta" href="?view=login">Log In</a>
+        <a class="bb-button bb-header-cta" href="?view=signup">Sign Up</a>
+        <a class="bb-button bb-button-secondary bb-header-cta" href="?view=demo">Try Demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="bb-hero bb-section" id="home">
+      <div class="bb-container bb-hero-grid">
+        <div class="bb-reveal">
+          <div class="bb-announcement"><span class="bb-announcement-mark">✦</span> Your Personal AI Knowledge Assistant</div>
+          <h1>Your Documents.<br>One <span>Intelligent Brain.</span></h1>
+          <p class="bb-hero-copy">Stop searching through endless documents. Upload your files, ask questions in plain English, and get answers grounded in information you can check.</p>
+          <div class="bb-hero-actions">
+            <a class="bb-button" href="?view=signup">Get Started Free <span class="bb-arrow">→</span></a>
+            <a class="bb-button bb-button-secondary" href="?view=demo">Try Live Demo</a>
+          </div>
+          <p class="bb-trust-note">Powered by RAG · Built for your knowledge · Sources you can verify</p>
+        </div>
+        <div class="bb-preview-wrap bb-reveal">
+          <div class="bb-preview">
+            <div class="bb-preview-top">
+              <div class="bb-preview-brand"><span class="bb-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5a3 3 0 0 0-5.7 1.2A3.5 3.5 0 0 0 5 12a3.5 3.5 0 0 0 2.4 5.9A3 3 0 0 0 12 19.5"/><path d="M12 4.5a3 3 0 0 1 5.7 1.2A3.5 3.5 0 0 1 19 12a3.5 3.5 0 0 1-2.4 5.9 3 3 0 0 1-4.6 1.6"/><path d="M12 4.5v15"/></svg></span> BrainBox workspace</div>
+              <span class="bb-window-dots"><i></i><i></i><i></i></span>
+            </div>
+            <div class="bb-preview-body">
+              <aside class="bb-preview-files">
+                <p class="bb-preview-small-label">Your files</p>
+                <div class="bb-file-row"><span class="bb-file-icon">PDF</span><span class="bb-file-name">Research_Report.pdf</span></div>
+                <div class="bb-file-row"><span class="bb-file-icon">PDF</span><span class="bb-file-name">Lecture_Notes.pdf</span></div>
+                <p class="bb-preview-small-label" style="margin-top:20px">Search</p>
+                <div style="height:28px;border:1px solid #e2e8f0;border-radius:7px;background:white"></div>
+              </aside>
+              <div class="bb-chat-preview">
+                <p class="bb-chat-caption">A preview of document-grounded Q&amp;A</p>
+                <div class="bb-question-card">What are the key findings in this document?</div>
+                <div class="bb-answer-head"><span class="bb-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5a3 3 0 0 0-5.7 1.2A3.5 3.5 0 0 0 5 12a3.5 3.5 0 0 0 2.4 5.9A3 3 0 0 0 12 19.5"/><path d="M12 4.5a3 3 0 0 1 5.7 1.2A3.5 3.5 0 0 1 19 12a3.5 3.5 0 0 1-2.4 5.9 3 3 0 0 1-4.6 1.6"/><path d="M12 4.5v15"/></svg></span> BrainBox answer</div>
+                <p class="bb-answer-copy">The report highlights three findings related to its central research question. Review the cited passage to see the source context.</p>
+                <div class="bb-source"><span class="bb-source-title">Research_Report.pdf · Page 12</span><span class="bb-verified"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg> Source verified</span></div>
+              </div>
+            </div>
+            <div class="bb-preview-foot">Illustrative interface preview · not a live dashboard</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bb-value-strip" id="trust" aria-label="BrainBox benefits">
+      <div class="bb-container bb-value-grid">
+        <div class="bb-value-item"><span class="bb-icon"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5V21M8 7h8M8 11h7"/></svg></span>Document-based intelligence</div>
+        <div class="bb-value-item"><span class="bb-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></span>Context-aware answers</div>
+        <div class="bb-value-item"><span class="bb-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>Source-backed responses</div>
+        <div class="bb-value-item"><span class="bb-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11"/><path d="m9 12 2 2 4-4"/></svg></span>Privacy-conscious storage</div>
+      </div>
+    </section>
+
+    <section class="bb-section" id="about">
+      <div class="bb-container">
+        <div class="bb-section-heading"><span class="bb-eyebrow">A better way to find answers</span><h2>Your Knowledge Is Scattered. BrainBox Brings It Together.</h2><p>Important information gets buried in lengthy PDFs, reports, notes, and research documents. Finding one specific answer shouldn't take hours.</p></div>
+        <div class="bb-problem-grid">
+          <article class="bb-compare bb-compare-bad"><h3>Without BrainBox</h3><ul class="bb-check-list">
+            <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg><span>Endless scrolling through long documents.</span></li>
+            <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg><span>Searching multiple files one at a time.</span></li>
+            <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg><span>Relevant details are easy to miss.</span></li>
+            <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/></svg><span>Answers can be difficult to verify.</span></li>
+          </ul></article>
+          <article class="bb-compare bb-compare-good"><h3>With BrainBox</h3><ul class="bb-check-list">
+            <li><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Ask questions naturally, in plain language.</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Search across your indexed documents.</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Get answers with context from relevant passages.</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Check source filenames and PDF page numbers.</span></li>
+          </ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="bb-section" id="features" style="background:#fbfdff">
+      <div class="bb-container">
+        <div class="bb-section-heading"><span class="bb-eyebrow">Built for your workflow</span><h2>Everything You Need to Think Smarter.</h2><p>An intelligent workspace that turns static documents into searchable knowledge.</p></div>
+        <div class="bb-feature-grid">
+          <article class="bb-feature-card"><span class="bb-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></svg></span><h3>Smart Document Upload</h3><p>Upload PDF and TXT files and let BrainBox prepare their content for search.</p></article>
+          <article class="bb-feature-card"><span class="bb-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></span><h3>Natural Language Questions</h3><p>Ask questions the way you would ask a person, without special search syntax.</p></article>
+          <article class="bb-feature-card"><span class="bb-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><h3>Semantic Search</h3><p>Find relevant passages by meaning and context, not only exact keyword matches.</p></article>
+          <article class="bb-feature-card"><span class="bb-icon"><svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-4 12.7V19h8v-3.3A7 7 0 0 0 12 3z"/><path d="M9 22h6M9 17h6M12 7v5m-2-2 2 2 2-2"/></svg></span><h3>AI-Powered Answers</h3><p>Get clear responses informed by relevant document passages, with a general-knowledge fallback when needed.</p></article>
+          <article class="bb-feature-card"><span class="bb-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6m-12 5 2 2 4-4"/></svg></span><h3>Source References</h3><p>See source filenames and PDF page references for passages used to answer.</p></article>
+          <article class="bb-feature-card"><span class="bb-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11"/><path d="M9 12h6"/></svg></span><h3>Transparent AI Answers</h3><p>See when an answer comes from your documents and when it uses general knowledge.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="bb-section bb-workflow-section" id="how-it-works">
+      <div class="bb-container">
+        <div class="bb-section-heading"><span class="bb-eyebrow">Simple by design</span><h2>From Documents to Answers in Four Simple Steps.</h2><p>BrainBox uses Retrieval-Augmented Generation to connect your documents with AI.</p></div>
+        <div class="bb-workflow">
+          <article class="bb-step"><span class="bb-step-number">STEP 01</span><span class="bb-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></svg></span><h3>Upload Documents</h3><p>Choose PDF or TXT files to add to your personal knowledge workspace.</p></article>
+          <article class="bb-step"><span class="bb-step-number">STEP 02</span><span class="bb-icon"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/><path d="M10 7h4m-7 3v4m10-4v4m-7 3h4"/></svg></span><h3>Understand &amp; Index</h3><p>Text is extracted, split into chunks, embedded, and saved in ChromaDB.</p></article>
+          <article class="bb-step"><span class="bb-step-number">STEP 03</span><span class="bb-icon"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M8 10.5h5m-2.5-2.5v5"/></svg></span><h3>Ask Anything</h3><p>Your question is embedded and matched with relevant stored document chunks.</p></article>
+          <article class="bb-step"><span class="bb-step-number">STEP 04</span><span class="bb-icon"><svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-4 12.7V19h8v-3.3A7 7 0 0 0 12 3z"/><path d="M9 22h6m-6-5h6"/></svg></span><h3>Get an Answer</h3><p>Groq generates a response using retrieved context, with source references when available.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="bb-section" id="technology">
+      <div class="bb-container">
+        <div class="bb-section-heading"><span class="bb-eyebrow">The tools behind the experience</span><h2>Powered by Technology. Designed for Intelligence.</h2><p>Built using modern tools that make document intelligence possible.</p></div>
+        <div class="bb-tech-grid">
+          <article class="bb-tech-card"><span class="bb-tech-mark">Py</span><div><h3>Python</h3><p>Core application language</p></div></article>
+          <article class="bb-tech-card"><span class="bb-tech-mark">API</span><div><h3>FastAPI</h3><p>Backend routes and validation</p></div></article>
+          <article class="bb-tech-card"><span class="bb-tech-mark">UI</span><div><h3>Streamlit</h3><p>Web interface and dashboard</p></div></article>
+          <article class="bb-tech-card"><span class="bb-tech-mark">ST</span><div><h3>Sentence Transformers</h3><p>Local semantic embeddings</p></div></article>
+          <article class="bb-tech-card"><span class="bb-tech-mark">Ch</span><div><h3>ChromaDB</h3><p>Vector storage and retrieval</p></div></article>
+          <article class="bb-tech-card"><span class="bb-tech-mark">SQL</span><div><h3>SQLite</h3><p>Local structured metadata</p></div></article>
+          <article class="bb-tech-card"><span class="bb-tech-mark">G</span><div><h3>Groq</h3><p>Language-model answer generation</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="bb-section bb-why-section" id="why-brainbox">
+      <div class="bb-container bb-why-grid">
+        <div class="bb-why-copy">
+          <span class="bb-eyebrow">Built for clarity</span><h2>AI You Can Question. Answers You Can Verify.</h2>
+          <div class="bb-differentiator"><span class="bb-icon"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M8 7h8m-8 4h7"/></svg></span><div><h3>Grounded in Your Documents</h3><p>BrainBox uses relevant information retrieved from your uploaded files when it is available.</p></div></div>
+          <div class="bb-differentiator"><span class="bb-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6m-12 5h8"/></svg></span><div><h3>Transparency Through Sources</h3><p>Review the document and page references returned with document-supported answers.</p></div></div>
+          <div class="bb-differentiator"><span class="bb-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11"/><path d="M9 12h6"/></svg></span><div><h3>Clear About General Answers</h3><p>If your notes don't cover a question, BrainBox can offer a general answer and label it as such.</p></div></div>
+        </div>
+        <div class="bb-conversation">
+          <div class="bb-conversation-top"><span class="bb-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5a3 3 0 0 0-5.7 1.2A3.5 3.5 0 0 0 5 12a3.5 3.5 0 0 0 2.4 5.9A3 3 0 0 0 12 19.5"/><path d="M12 4.5a3 3 0 0 1 5.7 1.2A3.5 3.5 0 0 1 19 12a3.5 3.5 0 0 1-2.4 5.9 3 3 0 0 1-4.6 1.6"/><path d="M12 4.5v15"/></svg></span>Example conversation</div>
+          <div class="bb-conversation-content">
+            <div class="bb-user-bubble">What does the report say about the main findings?</div>
+            <div class="bb-ai-label">BrainBox answer · illustrative</div>
+            <p class="bb-ai-text">The report discusses several key findings. The summary below is grounded in the cited passage; open the source to review its original context.</p>
+            <div class="bb-conversation-source"><span class="bb-source-title">Research_Report.pdf · Page 12</span><span class="bb-verified"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg> Source reference</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bb-final-cta" id="get-started">
+      <div class="bb-container">
+        <h2>Your Documents Have Answers.<br>Let's Find Them.</h2>
+        <p>Bring your knowledge together and experience a smarter way to interact with your documents.</p>
+        <a class="bb-button" href="?view=signup">Get Started Free <span class="bb-arrow">→</span></a>
+        <a class="bb-button bb-button-secondary" href="?view=demo">Try Live Demo</a>
+        <p class="bb-final-note">Upload. Ask. Understand.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bb-footer" id="footer">
+    <div class="bb-container">
+      <div class="bb-footer-top">
+        <div class="bb-footer-about">
+          <a class="bb-brand" href="#home"><span class="bb-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5a3 3 0 0 0-5.7 1.2A3.5 3.5 0 0 0 5 12a3.5 3.5 0 0 0 2.4 5.9A3 3 0 0 0 12 19.5"/><path d="M12 4.5a3 3 0 0 1 5.7 1.2A3.5 3.5 0 0 1 19 12a3.5 3.5 0 0 1-2.4 5.9 3 3 0 0 1-4.6 1.6"/><path d="M12 4.5v15"/></svg></span><span class="brand-name">BrainBox AI</span></a>
+          <p>An intelligent document assistant that transforms your files into searchable knowledge.</p>
+        </div>
+        <nav class="bb-footer-links" aria-label="Footer navigation">
+          <a href="#home">Home</a><a href="#features">Features</a><a href="#how-it-works">How It Works</a><a href="#technology">Technology</a><a href="?view=login">Log In</a><a href="?view=signup">Create Account</a><a href="?view=demo">Try Demo</a>
+        </nav>
+      </div>
+      <div class="bb-footer-bottom"><span>© 2026 BrainBox AI. All rights reserved.</span><span>Built with Python, AI, and curiosity.</span></div>
+    </div>
+  </footer>
+</div>

@@ -1,0 +1,7 @@
+BrainBox Technology Notes
+
+The BrainBox application is written in Python. Streamlit renders the landing page and interactive workspace. FastAPI exposes the application programming interface used by the interface.
+
+SQLite stores document records and account data. ChromaDB is the persistent vector store for searchable document chunks. Sentence Transformers creates semantic embeddings, and Groq provides language-model responses.
+
+The document workflow supports PDF files with selectable text and TXT files. Uploaded documents are extracted, chunked, embedded, and indexed before they are available for search. The demo uses these same processing, retrieval, and answer-generation services with its own restricted document owner.
